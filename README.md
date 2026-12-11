@@ -57,6 +57,19 @@ Für den Gmail-Import zusätzlich:
 - GitHub Secrets setzen: `GMAIL_APP_PASSWORD`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `FIREBASE_SERVICE_ACCOUNT`
 - GitHub Actions Workflow (`.github/workflows/gmail_finance_sync.yml`) läuft täglich 07:00 UTC
 
+## Automatischer Keepalive
+
+`Repository Keepalive` prüft täglich um 06:23 UTC den letzten Commit auf `main`.
+Nach 50 Tagen ohne Commit aktualisiert der Workflow ausschließlich
+`.github/repository-keepalive.md`, damit geplante Workflows wie `Gmail Finance Sync`
+vor GitHubs 60-Tage-Inaktivitätsgrenze Repo-Aktivität erhalten.
+
+Änderungen an `.github/workflows/repository-keepalive.yml` erzeugen einen Probelauf
+mit einem Marker-Commit. Unter Actions → Repository Keepalive → Run workflow ist
+auch eine manuelle Prüfung möglich; dabei gilt dieselbe 50-Tage-Grenze.
+Der Workflow nutzt den vorhandenen `GITHUB_TOKEN` mit `contents: write`.
+Zusätzliche Secrets sind nicht erforderlich.
+
 ## Wartung: PDF-/Bild-Buchungen aufräumen
 
 Buchungen, die aus einem importierten PDF (`pdf_…`) oder Bon-Bild (`img_…`) stammen, können bei Bedarf gesammelt aus Firestore entfernt werden. Der Workflow `.github/workflows/delete_firestore_prefixes.yml` löscht alle Dokumente mit diesen Präfixen aus `household/main/transactions`.

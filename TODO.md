@@ -1,3 +1,6 @@
+## Erledigt — Wartung (2026-12-11)
+- [x] Repository Keepalive für Gmail Finance Sync: tägliche Prüfung, automatischer Marker-Commit nach 50 Tagen ohne Commit und Probelauf bei Workflow-Änderungen.
+
 ## Erledigt — v1.12.0 (2026-10-18)
 - [x] Bon-Kategorien: Gmail-Lernregeln, dauerhafte manuelle Korrekturen,
   sichtbare Speicherfehler, tolerante Normalisierung und sieben Ergänzungen.

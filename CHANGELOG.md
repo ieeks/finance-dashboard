@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Wartung — 2026-12-11
+
+- Repository Keepalive: tägliche Prüfung auf Repo-Inaktivität; nach 50 Tagen ohne Commit wird ausschließlich ein Wartungsmarker aktualisiert. Probelauf mit Commit bei Änderungen am Keepalive-Workflow, manueller Start möglich; keine zusätzlichen Secrets erforderlich.
+
 ## v1.13.1 — 2026-10-18
 
 - Bestätigte Kartenendungen ergänzt: 9880 → Haushalt, 9466 → Manuel privat, 4343 → Olga privat (Erste Bank).
